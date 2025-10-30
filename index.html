@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HABINEZA Jean Baptista - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'bg-light': '#FFFFFF',
+                        'bg-dark': '#181818',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+
+        .skill-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #5D5CDE 0%, #8B8AFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #5D5CDE 0%, #8B8AFF 50%, #5D5CDE 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #5D5CDE;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-xl font-bold gradient-text">JB HABINEZA</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary">About</a>
+                    <a href="#skills" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary">Skills</a>
+                    <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary">Contact</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+            <div class="px-4 py-3 space-y-3">
+                <a href="#home" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary">About</a>
+                <a href="#skills" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary">Skills</a>
+                <a href="#contact" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Side - Image -->
+                <div class="order-2 lg:order-1 fade-in-up">
+                    <div class="relative">
+                        <!-- Main circular image/avatar -->
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 mx-auto rounded-full hero-gradient flex items-center justify-center shadow-2xl relative overflow-hidden">
+                            <span class="text-8xl sm:text-9xl lg:text-[10rem] font-bold text-white">JB</span>
+                        </div>
+                        <!-- Floating badges -->
+                        <div class="absolute top-0 right-0 lg:right-10 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 transform rotate-6 hover:rotate-0 transition-transform">
+                            <div class="text-4xl mb-1">⚽</div>
+                            <p class="text-xs font-semibold text-gray-700 dark:text-gray-300">Striker</p>
+                        </div>
+                        <div class="absolute bottom-10 left-0 lg:left-10 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 transform -rotate-6 hover:rotate-0 transition-transform">
+                            <div class="text-4xl mb-1">👨‍🍳</div>
+                            <p class="text-xs font-semibold text-gray-700 dark:text-gray-300">Chef</p>
+                        </div>
+                        <div class="absolute bottom-0 right-10 lg:right-20 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 transform rotate-12 hover:rotate-0 transition-transform">
+                            <div class="text-4xl mb-1">🎸</div>
+                            <p class="text-xs font-semibold text-gray-700 dark:text-gray-300">Guitarist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Information -->
+                <div class="order-1 lg:order-2 text-center lg:text-left fade-in-up delay-100">
+                    <div class="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
+                        <span class="text-primary font-semibold text-sm">📚 Grade 12 Student</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                        HABINEZA<br>
+                        <span class="gradient-text">Jean Baptista</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-gray-600 dark:text-gray-400 mb-6">
+                        Student • Athlete • Artist • Chef
+                    </p>
+
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center justify-center lg:justify-start gap-2 text-gray-700 dark:text-gray-300">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-base sm:text-lg">Liquidnet Family High School</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2 text-gray-700 dark:text-gray-300">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-base sm:text-lg">Agahozo Shalom Youth Village</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                            </svg>
+                            <span class="text-base sm:text-lg font-semibold text-primary">MCE: Math • CS • Economics</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#about" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Learn More
+                        </a>
+                        <a href="#contact" class="px-6 py-3 border-2 border-primary text-primary dark:text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+                About <span class="gradient-text">Me</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Hello! I'm Jean Baptista Habineza, a passionate and driven Grade 12 student at Liquidnet Family High School in the vibrant community of Agahozo Shalom Youth Village.
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        I'm pursuing the MCE combination—Mathematics, Computer Science, and Economics—which fuels my analytical thinking and problem-solving abilities. This academic foundation complements my diverse passions perfectly.
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        I believe in the power of dedication and continuous learning. Whether I'm scoring goals on the football field, creating culinary masterpieces, or expressing myself through guitar melodies, I bring the same energy and commitment to everything I do.
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        My diverse interests have taught me valuable lessons about teamwork, creativity, discipline, and the joy of pursuing excellence in multiple fields.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">⚽</div>
+                        <div class="text-2xl font-bold text-primary mb-1">Striker</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Football Player</div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">👨‍🍳</div>
+                        <div class="text-2xl font-bold text-primary mb-1">Chef</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Culinary Arts</div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">🎸</div>
+                        <div class="text-2xl font-bold text-primary mb-1">Guitarist</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Musician</div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">📚</div>
+                        <div class="text-2xl font-bold text-primary mb-1">Grade 12</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Student</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+                My <span class="gradient-text">Passions</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Football Card -->
+                <div class="skill-card bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <div class="text-8xl">⚽</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Football</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            As a striker, I live for those crucial moments in front of the goal. Football has taught me about teamwork, strategy, and the thrill of competition.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Goal Scoring</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Team Coordination</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Quick Decision Making</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Culinary Arts Card -->
+                <div class="skill-card bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-red-600 flex items-center justify-center">
+                        <div class="text-8xl">👨‍🍳</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Culinary Arts</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Cooking is my creative outlet. I'm honing my practical skills to create delicious dishes that bring people together and tell stories through flavors.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Recipe Development</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Food Preparation</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Presentation Skills</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guitar Card -->
+                <div class="skill-card bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-primary flex items-center justify-center">
+                        <div class="text-8xl">🎸</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Guitar</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Music is where I find my peace. Playing guitar allows me to express emotions, connect with others, and explore my creative side through melodies.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Chord Progressions</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Fingerstyle Techniques</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Musical Expression</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+                <span class="gradient-text">Education</span>
+            </h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 sm:p-8 border-l-4 border-primary">
+                    <div class="flex items-start gap-4">
+                        <div class="text-4xl sm:text-5xl">🎓</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl sm:text-2xl font-bold mb-2">Liquidnet Family High School</h3>
+                            <p class="text-primary font-semibold mb-2">Grade 12 Student - MCE Combination</p>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">
+                                Agahozo Shalom Youth Village
+                            </p>
+                            <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                Currently pursuing my high school education with a focus on Mathematics, Computer Science, and Economics. This rigorous academic program strengthens my analytical and problem-solving capabilities.
+                            </p>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Beyond academics, I'm developing practical skills through the Culinary Arts program while actively participating in school sports and music activities, creating a well-rounded educational experience.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                Let's <span class="gradient-text">Connect</span>
+            </h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-12">
+                I'm always open to new opportunities, collaborations, and conversations. Feel free to reach out!
+            </p>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 sm:p-12">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="text-left">
+                            <label for="name" class="block text-sm font-medium mb-2">Your Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                class="w-full px-4 py-3 text-base rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                                placeholder="John Doe"
+                                required
+                            >
+                        </div>
+                        <div class="text-left">
+                            <label for="email" class="block text-sm font-medium mb-2">Your Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                class="w-full px-4 py-3 text-base rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                                placeholder="john@example.com"
+                                required
+                            >
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                        <textarea
+                            id="message"
+                            rows="5"
+                            class="w-full px-4 py-3 text-base rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none"
+                            placeholder="Your message here..."
+                            required
+                        ></textarea>
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl"
+                    >
+                        Send Message
+                    </button>
+                </form>
+                <div id="formMessage" class="mt-4 text-center hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">
+                &copy; 2024 HABINEZA Jean Baptista. All rights reserved.
+            </p>
+            <p class="text-gray-500 mt-2 text-sm">
+                Built with passion and dedication
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 64; // Height of fixed navbar
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact form handling
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Show success message
+            formMessage.textContent = `Thank you, ${name}! Your message has been received. I'll get back to you soon at ${email}.`;
+            formMessage.className = 'mt-4 text-center text-green-600 dark:text-green-400 font-semibold';
+            formMessage.classList.remove('hidden');
+
+            // Clear form
+            contactForm.reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections for animations
+        document.querySelectorAll('section > div > *').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
